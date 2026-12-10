@@ -29,33 +29,41 @@ WANDB_API_KEY=<YOUR_API_KEY>
 
 ## Training
 ###
+```sh
 conda activate rlaif
 export OPENAI_API_KEY=<your_api_key>
+```
 
 ### generate your reward function
+```sh
 python3 rlaif/generate_reward_function.py \
   --env=Hopper-v5 \
   --count=10 \
   --reward_function_path=Data/Hopper-v5/reward_functions
+```
 
 ### collect the traj and preference
+```sh
 python3 rlaif/generate_data.py \
   --env=Hopper-v5 \
   --reward_function_path=Data/Hopper-v5/reward_functions \
   --preference_path=Data/Hopper-v5/pairs.jsonl \
   --num_pairs=1000 \
   --traj_length=32
+```
 
 ### Train the Reward model
+```sh
 python3 rlaif/train_rm.py \
   --preference_path=Data/Hopper-v5/pairs.jsonl \
   --reward_model_path=Data/Hopper-v5/rm.pt \
   --epochs=20 \
   --batch_size=64 \
   --seed=0
+```
 
 ### Train
-
+```sh
 python3 rlaif/train.py \
   --method=rlaif \
   --env=Hopper-v5 \
@@ -64,6 +72,7 @@ python3 rlaif/train.py \
   --seed=0 \
   --run_dir=Data/Hopper-v5/rlaif_seed0
   --eval_steps=4000
+```
 
 ## Simulating
 ```sh
