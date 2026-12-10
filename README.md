@@ -28,22 +28,42 @@ WANDB_API_KEY=<YOUR_API_KEY>
 ```
 
 ## Training
-### Regular training with W&B
-```sh
-uv run python train.py --config config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml
-```
+###
+conda activate rlaif
+export OPENAI_API_KEY=<your_api_key>
 
-### Regular training without W&B
-```sh
-uv run python train.py --config config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml --disable-wandb
-```
+### generate your reward function
+python3 rlaif/generate_reward_function.py \
+  --env=Hopper-v5 \
+  --count=10 \
+  --reward_function_path=Data/Hopper-v5/reward_functions
 
-### W&B sweep (runs all 3 random seeds)
-```sh
-wandb sweep config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml      
-wandb agent <AGENT_NAME>
-```   
+### collect the traj and preference
+python3 rlaif/generate_data.py \
+  --env=Hopper-v5 \
+  --reward_function_path=Data/Hopper-v5/reward_functions \
+  --preference_path=Data/Hopper-v5/pairs.jsonl \
+  --num_pairs=1000 \
+  --traj_length=32
 
+### Train the Reward model
+python3 rlaif/train_rm.py \
+  --preference_path=Data/Hopper-v5/pairs.jsonl \
+  --reward_model_path=Data/Hopper-v5/rm.pt \
+  --epochs=20 \
+  --batch_size=64 \
+  --seed=0
+
+### Train
+
+python3 rlaif/train.py \
+  --method=rlaif \
+  --env=Hopper-v5 \
+  --reward_model_path=Data/Hopper-v5/rm.pt \
+  --steps=1000000 \
+  --seed=0 \
+  --run_dir=Data/Hopper-v5/rlaif_seed0
+  --eval_steps=4000
 
 ## Simulating
 ```sh
