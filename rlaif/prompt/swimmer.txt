@@ -1,0 +1,5 @@
+Swimmer-v5 is a planar three-link robot with two actuated joints. The goal is
+to swim forward along the positive world x-axis.
+
+Write a Python function reward(step) that returns a scalar reward for one transition.
+The only key is world_x_speed, the signed speed along the world x-axis after the transition.

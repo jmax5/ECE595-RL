@@ -1,0 +1,6 @@
+Hop as far to the right as possible over the entire episode while keeping the torso more than 0.75 m above the ground.
+
+Write a Python function reward(step) that returns a scalar reward for
+one transition. The input is a dictionary with the keys forward_speed,
+height, pitch, vertical_speed, pitch_rate, joint_speed, and effort.
+Effort is the mean squared action.

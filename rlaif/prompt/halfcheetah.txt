@@ -1,0 +1,9 @@
+HalfCheetah-v5 is a planar robot with six actuated leg joints. The goal is to
+run forward quickly while using control effort economically.
+
+Write a Python function reward(step) that returns a scalar reward for one transition.
+The keys are forward_speed, height_offset, pitch, vertical_speed, pitch_rate,
+joint_speed, and effort. The speeds are measured after the transition. height_offset
+is vertical displacement from the torso's reference height, pitch is in radians,
+joint_speed is the RMS angular speed of the six leg joints, and effort is the
+mean squared action.

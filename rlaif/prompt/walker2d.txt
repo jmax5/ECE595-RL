@@ -1,0 +1,9 @@
+Walker2d-v5 is a planar biped with six actuated leg joints. The goal is to
+walk forward and stay standing. Sustained forward progress and keeping the
+torso upright matter more than small differences in effort.
+
+Write a Python function reward(step) that returns a scalar reward for one transition.
+The keys are forward_speed, height, pitch, vertical_speed, pitch_rate, joint_speed,
+and effort. Height and pitch describe the torso after the transition. Pitch is in
+radians, joint_speed is the RMS angular speed of the six leg joints, and effort
+is the mean squared action. Speeds come from the environment observation.
