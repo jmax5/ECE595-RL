@@ -12,20 +12,16 @@ This repository contains an implementation of **Proximal Policy Optimization (PP
 
 
 ## Prerequisites
-1) Install UV (if you don't have it already)
+1) create conda environment
 ```sh
-curl -LsSf https://astral.sh/uv/install.sh | sh
+conda create -n rlaif python=3.13
 ```
 
 2) Install dependencies
 ```sh
-uv sync
+pip install -r requirements.txt
 ```
 
-3) If you want to use W&B to track training progress: Generate [W&B](https://wandb.ai/) API key, create .env file and add `WANDB_API_KEY`:
-```
-WANDB_API_KEY=<YOUR_API_KEY>
-```
 
 ## Training
 ###
@@ -36,47 +32,27 @@ export OPENAI_API_KEY=<your_api_key>
 
 ### generate your reward function
 ```sh
-python3 rlaif/generate_reward_function.py \
-  --env=Hopper-v5 \
-  --count=10 \
-  --reward_function_path=Data/Hopper-v5/reward_functions
+python3 rlaif/generate_reward_function.py --env Hopper-v5 --count 10 --reward_function_path Data/Hopper-v5/reward_functions
 ```
 
 ### collect the traj and preference
 ```sh
-python3 rlaif/generate_data.py \
-  --env=Hopper-v5 \
-  --reward_function_path=Data/Hopper-v5/reward_functions \
-  --preference_path=Data/Hopper-v5/pairs.jsonl \
-  --num_pairs=1000 \
-  --traj_length=32
+python3 rlaif/generate_data.py --env Hopper-v5 --reward_function_path Data/Hopper-v5/reward_functions --preference_path Data/Hopper-v5/pairs.jsonl --num_pairs 1000 --traj_length 32
 ```
 
 ### Train the Reward model
 ```sh
-python3 rlaif/train_rm.py \
-  --preference_path=Data/Hopper-v5/pairs.jsonl \
-  --reward_model_path=Data/Hopper-v5/rm.pt \
-  --epochs=20 \
-  --batch_size=64 \
-  --seed=0
+python3 rlaif/train_rm.py --preference_path Data/Hopper-v5/pairs.jsonl --reward_model_path Data/Hopper-v5/rm.pt --epochs 20 --batch_size 64 --seed 0
 ```
 
 ### Train
 ```sh
-python3 rlaif/train.py \
-  --method=rlaif \
-  --env=Hopper-v5 \
-  --reward_model_path=Data/Hopper-v5/rm.pt \
-  --steps=1000000 \
-  --seed=0 \
-  --run_dir=Data/Hopper-v5/rlaif_seed0
-  --eval_steps=4000
+python3 rlaif/train.py --method rlaif --env Hopper-v5 --reward_model_path Data/Hopper-v5/rm.pt --steps 1000000 --seed 0 --run_dir Data/Hopper-v5/rlaif_seed0 --eval_steps 4000
 ```
 
 ## Simulating
 ```sh
-uv run python simulate.py --config config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml --video-dir videos --episodes <NUM_EPISODES>
+python3 simulate.py --config config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml --video-dir videos --episodes <NUM_EPISODES>
 ```
 
 ## Supported Environments
@@ -85,22 +61,6 @@ uv run python simulate.py --config config/<MUJOCO_ENV_NAME>/<a2c|ppo|vpg>.yaml -
 * [Hopper-v5](https://gymnasium.farama.org/environments/mujoco/hopper/)
 * [Walker2d-v5](https://gymnasium.farama.org/environments/mujoco/walker2d/)
 
-## Training Performance
-
-I log **smoothed returns over the last 100 episodes** during training. Below are the learning curves of **PPO**, **A2C**, and **Vanilla PG**, averaged over 3 random seeds.
-
-<p>
-  <img src="assets/figures/HalfCheetah.png" width="48%">
-  <img src="assets/figures/Hopper.png" width="48%">
-  <img src="assets/figures/Swimmer.png" width="48%">
-  <img src="assets/figures/Walker2d.png" width="48%">
-</p>
-
-<p>
-  <strong>Legend:</strong> 🟩 PPO | 🟦 A2C | 🟧 Vanilla PG
-</p>
-
-<p style="font-size:0.9em;">Comparison of PPO, A2C, and Vanilla PG algorithms on different MuJoCo environments: average return over 100 episodes, trained for 1 million timesteps.</p>
 
 ## Resources
 * [Proximal Policy Optimization Algorithms, Schulman et al., 2017](https://arxiv.org/abs/1707.06347)
