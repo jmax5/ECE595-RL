@@ -55,8 +55,6 @@ def rank_trajectories(traj1, traj2, reward_functions):
             preferences.append(1)
         elif score1 < score2:
             preferences.append(0)
-        else:
-            preferences.append("equal")
     return preferences
 
 

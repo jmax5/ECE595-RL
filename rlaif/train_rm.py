@@ -28,7 +28,7 @@ class RewardDataset(Dataset):
                         traj_list.append(step_inputs(traj["observations"][1:], traj["actions"]))
                 for label in row.get("votes", [row["preference"]]):
                     rows.append(pair_index[pair_id])
-                    labels.append(0.5 if label in ("equal", "tie") else label)
+                    labels.append(label)
         self.env_id = env_ids.pop()
         self.first = torch.stack(first)
         self.second = torch.stack(second)
