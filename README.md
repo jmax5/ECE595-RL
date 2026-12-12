@@ -22,8 +22,14 @@ conda create -n rlaif python=3.13
 pip install -r requirements.txt
 ```
 
+### Quick Start
+```sh
+python3 rlaif/train.py --method rlaif --env Hopper-v5 --reward_model_path Data/Hopper-v5/rm.pt --steps 1000000 --seed 0 --run_dir Data/Hopper-v5/rlaif_seed0 --eval_steps 4000
+```
 
-## Training
+
+
+## Training Pipeline
 ###
 ```sh
 conda activate rlaif
@@ -44,7 +50,8 @@ python3 rlaif/generate_data.py --env Hopper-v5 --reward_function_path Data/Hoppe
 ```sh
 python3 rlaif/train_rm.py --preference_path Data/Hopper-v5/pairs.jsonl --reward_model_path Data/Hopper-v5/rm.pt --epochs 20 --batch_size 64 --seed 0
 ```
-
+### Pre-trained Reward Model and Reward Function
+We provide the reward function json file and trained reward model for hopper environment in Data/Hopper-v5.
 ### Train
 ```sh
 python3 rlaif/train.py --method rlaif --env Hopper-v5 --reward_model_path Data/Hopper-v5/rm.pt --steps 1000000 --seed 0 --run_dir Data/Hopper-v5/rlaif_seed0 --eval_steps 4000
