@@ -21,7 +21,7 @@ class LearnedReward(gym.Wrapper):
 
     def step(self, action):
         next_obs, _, terminated, truncated, info = self.env.step(action)
-        reward_score = self.reward_model(step_inputs(next_obs, action)).item()
+        reward_score = self.reward_model(step_inputs(next_obs, action)).item() + 1 # +1 for alive reward
         return next_obs, reward_score, terminated, truncated, info
 
 
@@ -93,10 +93,6 @@ def main():
     parser.add_argument("--run_dir", type=Path)
     parser.add_argument("--device", default="cpu")
     args = parser.parse_args()
-    if args.steps < 1:
-        parser.error("--steps must be positive.")
-    if args.eval_steps < 1:
-        parser.error("--eval_steps must be positive.")
     torch.set_num_threads(1)
 
     wrapper, wrapper_args = None, {}

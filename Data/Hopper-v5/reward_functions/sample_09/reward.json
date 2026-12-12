@@ -1,0 +1,7 @@
+{
+  "input": [
+    "forward_speed",
+    "height"
+  ],
+  "reward_function": "def reward(step):\n    forward_speed = step[\"forward_speed\"]\n    height = step[\"height\"]\n    height_violation = max(0.0, 0.75 - height)\n    height_bonus = min(max(0.0, height - 0.75), 1.0)\n    return forward_speed + 0.5 * height_bonus - 20.0 * height_violation ** 2"
+}

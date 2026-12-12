@@ -1,0 +1,7 @@
+{
+  "input": [
+    "forward_speed",
+    "height"
+  ],
+  "reward_function": "def reward(step):\n    forward_speed = step[\"forward_speed\"]\n    height = step[\"height\"]\n    if height > 0.75:\n        return forward_speed\n    return -abs(forward_speed) - 1.0"
+}

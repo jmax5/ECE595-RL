@@ -1,0 +1,11 @@
+{
+  "input": [
+    "forward_speed",
+    "height",
+    "pitch",
+    "pitch_rate",
+    "joint_speed",
+    "effort"
+  ],
+  "reward_function": "def reward(step):\n    forward_speed = step[\"forward_speed\"]\n    height = step[\"height\"]\n    pitch = step[\"pitch\"]\n    pitch_rate = step[\"pitch_rate\"]\n    joint_speed = step[\"joint_speed\"]\n    effort = step[\"effort\"]\n\n    height_violation = max(0.0, 0.75 - height)\n    return (\n        forward_speed\n        - 20.0 * (height_violation > 0.0)\n        - 200.0 * height_violation ** 2\n        - 0.05 * abs(pitch)\n        - 0.01 * abs(pitch_rate)\n        - 0.001 * joint_speed ** 2\n        - 0.01 * effort\n    )"
+}

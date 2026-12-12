@@ -1,0 +1,12 @@
+{
+  "input": [
+    "forward_speed",
+    "height",
+    "pitch",
+    "vertical_speed",
+    "pitch_rate",
+    "joint_speed",
+    "effort"
+  ],
+  "reward_function": "def reward(step):\n    forward_speed = step[\"forward_speed\"]\n    height = step[\"height\"]\n    pitch = step[\"pitch\"]\n    vertical_speed = step[\"vertical_speed\"]\n    pitch_rate = step[\"pitch_rate\"]\n    joint_speed = step[\"joint_speed\"]\n    effort = step[\"effort\"]\n\n    clearance = height - 0.75\n    forward_reward = 4.0 * forward_speed\n    clearance_reward = 2.0 * min(max(clearance, 0.0), 0.5)\n    violation_penalty = 12.0 * max(-clearance, 0.0)\n    hop_reward = 0.2 * min(abs(vertical_speed), 3.0)\n    stability_penalty = 0.4 * pitch * pitch + 0.05 * pitch_rate * pitch_rate\n    control_penalty = 0.01 * joint_speed * joint_speed + 0.05 * effort\n\n    return forward_reward + clearance_reward + hop_reward - violation_penalty - stability_penalty - control_penalty"
+}

@@ -1,0 +1,10 @@
+{
+  "input": [
+    "forward_speed",
+    "height",
+    "pitch",
+    "pitch_rate",
+    "effort"
+  ],
+  "reward_function": "def reward(step):\n    forward_speed = step[\"forward_speed\"]\n    height = step[\"height\"]\n    pitch = step[\"pitch\"]\n    pitch_rate = step[\"pitch_rate\"]\n    effort = step[\"effort\"]\n    if height > 0.75:\n        height_reward = 0.0\n        progress_reward = forward_speed\n    else:\n        height_reward = -20.0 * (0.75 - height) - 10.0\n        progress_reward = 0.0\n    stability_penalty = 0.1 * abs(pitch) + 0.02 * abs(pitch_rate)\n    effort_penalty = 0.001 * effort\n    return progress_reward + height_reward - stability_penalty - effort_penalty"
+}
