@@ -1,16 +1,4 @@
-# Proximal Policy Optimization (PPO) for MuJoCo
-This repository contains an implementation of **Proximal Policy Optimization (PPO)** based on the original PPO paper for continuous control tasks in **MuJoCo** environments. The implementation has been tested on **HalfCheetah**, **Swimmer**, **Hopper**, and **Walker2d** and compared with **A2C** and **Vanilla Policy Gradient (VPG)**.
-
-
-<p>
-  <img src="assets/gifs/ppo_halfcheetah.gif" width="24%">
-  <img src="assets/gifs/ppo_hopper.gif" width="24%">
-  <img src="assets/gifs/ppo_swimmer.gif" width="24%">
-  <img src="assets/gifs/ppo_walker2d.gif" width="24%">
-</p>
-
-
-
+# PREFDRM: LEARNING FROM DISAGREEMENT AMONG LLM-GENERATED REWARD FUNCTIONS
 ## Prerequisites
 1) create conda environment
 ```sh
@@ -23,6 +11,7 @@ pip install -r requirements.txt
 ```
 
 ### Quick Start
+1) quick start in hopper environment
 ```sh
 python3 rlaif/train.py --method rlaif --env Hopper-v5 --reward_model_path Data/Hopper-v5/rm.pt --steps 1000000 --seed 0 --run_dir Data/Hopper-v5/rlaif_seed0 --eval_steps 4000
 ```
